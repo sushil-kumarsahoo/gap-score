@@ -26,11 +26,9 @@ AI-InterviewPreparation/
 │   │   │   ├── auth.routes.js     # /api/auth routes
 │   │   │   └── interview.routes.js# /api/interview routes
 │   │   ├── services/
-│   │   │   └── ai.service.js      # Gemini 2.5 Flash prompts & Puppeteer PDF generation
-│   │   └── app.js                 # Express server configuration & middleware
-│   ├── server.js                  # Entry point (reads .env, connects DB, starts port 3000)
-│   ├── Dockerfile                 # Backend container definition (Node + Chromium)
-│   ├── .dockerignore
+│   │   │   └── ai.service.js      # Gemini Flash prompts & Puppeteer PDF generation
+│   │   └── app.js                 # Express server configuration, static files & routes
+│   ├── server.js                  # Entry point (connects DB, starts port 3000)
 │   └── package.json
 │
 ├── frontend/                      # React 19 + Vite Client Application
@@ -47,12 +45,13 @@ AI-InterviewPreparation/
 │   │   ├── App.jsx                # Root application component
 │   │   ├── index.css              # Tailwind CSS v4 styles & blueprint background utilities
 │   │   └── main.jsx               # React entry point with GoogleOAuthProvider
-│   ├── Dockerfile                 # Frontend container definition
-│   ├── .dockerignore
 │   ├── vite.config.js             # Vite configuration with @tailwindcss/vite
 │   └── package.json
 │
-├── docker-compose.yml             # Multi-container orchestration (MongoDB, Backend, Frontend)
+├── Dockerfile                     # Multi-stage production build (Frontend + Backend + Chromium)
+├── .dockerignore                  # Docker build context exclusions
+├── docker-compose.yml             # Orchestration for App and MongoDB containers
+├── .env.example                   # Reference template for environment variables
 └── README.md
 ```
 
@@ -60,20 +59,19 @@ AI-InterviewPreparation/
 
 ## Prerequisites (What to Install)
 
-Before running the application locally, ensure you have:
+Before running the application, ensure you have:
 
-1. **Node.js**: Version `20.x` or higher ([Download Node.js](https://nodejs.org/))
-2. **npm**: Included with Node.js
-3. **MongoDB**: Local MongoDB community server running on port `27017` OR a free cloud connection string from [MongoDB Atlas](https://www.mongodb.com/atlas)
-4. **Google Cloud OAuth Client ID**: Created via [Google Cloud Console](https://console.cloud.google.com/) for Google Sign-In
-5. **Google Gemini API Key**: Generated via [Google AI Studio](https://aistudio.google.com/)
-6. *(Optional)* **Docker & Docker Compose**: If you prefer containerized deployment
+1. **Docker & Docker Desktop** (Recommended for easiest 1-command startup)
+2. **Node.js**: Version `20.x` or higher (if running locally without Docker)
+3. **MongoDB**: Local MongoDB community server (port `27017`) or [MongoDB Atlas](https://www.mongodb.com/atlas) (if running without Docker)
+4. **Google Gemini API Key**: From [Google AI Studio](https://aistudio.google.com/)
+5. **Google Cloud OAuth Client ID**: From [Google Cloud Console](https://console.cloud.google.com/) (for Google Sign-In)
 
 ---
 
 ## Environment Configuration
 
-Create a `.env` file in both `backend` and `frontend` folders before starting.
+Configure your environment variables before starting:
 
 ### 1. `backend/.env`
 ```env
@@ -87,18 +85,42 @@ GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
 ### 2. `frontend/.env`
 ```env
 VITE_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
-VITE_API_URL=http://localhost:3000
 ```
 
-> **Google OAuth Note**: In Google Cloud Console under **Authorized JavaScript Origins**, add `http://localhost:5173` without any trailing slash.
+> **Google OAuth Note**: In Google Cloud Console under **Authorized JavaScript Origins**, add both `http://localhost:5173` (for local dev) and `http://localhost:3000` (for Docker), without any trailing slash.
 
 ---
 
-## How to Start
+## How to Run the App
 
-### Option A: Local Development (Recommended)
+### Option A: Run with Docker Compose (Recommended)
 
-Run backend and frontend in separate terminal windows.
+Spins up the unified fullstack application and a MongoDB database with a single command:
+
+1. Open **Docker Desktop** and ensure the engine is running.
+2. In the project root folder, run:
+```bash
+docker compose up -d --build
+```
+3. Open your browser:
+   * **Full Application (UI + API)**: [http://localhost:3000](http://localhost:3000)
+   * **MongoDB (via Compass)**: `mongodb://localhost:27017`
+
+#### Useful Docker Commands:
+* **View live server logs:**
+  ```bash
+  docker compose logs -f app
+  ```
+* **Stop all containers:**
+  ```bash
+  docker compose down
+  ```
+
+---
+
+### Option B: Run Locally Without Docker
+
+Run backend and frontend separately in two terminal windows:
 
 #### 1. Start the Backend API
 ```bash
@@ -115,27 +137,6 @@ npm install
 npm run dev
 ```
 *Frontend runs on:* `http://localhost:5173`
-
----
-
-### Option B: Run with Docker Compose
-
-To start MongoDB, Backend, and Frontend together with one command:
-
-1. Make sure **Docker Desktop** is running.
-2. In the project root folder, run:
-```bash
-docker-compose up --build
-```
-3. Access the application:
-   - **Frontend**: [http://localhost:5173](http://localhost:5173)
-   - **Backend API**: [http://localhost:3000](http://localhost:3000)
-   - **MongoDB**: `localhost:27017`
-
-To stop all containers:
-```bash
-docker-compose down
-```
 
 ---
 
