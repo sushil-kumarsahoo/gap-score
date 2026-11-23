@@ -71,7 +71,7 @@ const QuestionCard = ({ item, index }) => {
     <div className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden transition-all duration-200 shadow-xs">
       <button
         type="button"
-        className="w-full p-4 sm:p-5 flex items-start justify-between gap-3 text-left cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-850/50 transition-colors"
+        className="w-full p-4 sm:p-5 flex items-start justify-between gap-3 text-left cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
         onClick={() => setOpen((o) => !o)}
       >
         <div className="flex items-start gap-3">
@@ -104,7 +104,7 @@ const QuestionCard = ({ item, index }) => {
       </button>
 
       {open && (
-        <div className="p-4 sm:p-5 pt-0 flex flex-col gap-3.5 border-t border-slate-100 dark:border-slate-850 bg-slate-50/50 dark:bg-slate-950/30">
+        <div className="p-4 sm:p-5 pt-0 flex flex-col gap-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30">
           <div className="flex flex-col gap-1.5 p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
             <span className="inline-flex self-start text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400">
               Interviewer Intention

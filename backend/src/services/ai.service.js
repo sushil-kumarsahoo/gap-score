@@ -128,7 +128,7 @@ severity must be "low", "medium" or "high".
 Give 5 technical questions, 5 behavioral questions, all real skill gaps, and a 7-day plan.`;
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
@@ -144,6 +144,9 @@ async function generatePdfFromHtml(htmlContent) {
   const browser = await puppeteer.launch({
     headless: true, // avoid opening a browser window
     args: ["--no-sandbox", "--disable-setuid-sandbox"], // sandbox for security
+    ...(process.env.PUPPETEER_EXECUTABLE_PATH
+      ? { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH }
+      : {}),
   });
   try {
     const page = await browser.newPage();
@@ -206,7 +209,7 @@ OUTPUT FORMAT
 Return ONLY a valid JSON object with a single field "html". The value must be the complete HTML document (starting with <!DOCTYPE html>) as one string.`;
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     contents: prompt,
     config: {
       responseMimeType: "application/json",

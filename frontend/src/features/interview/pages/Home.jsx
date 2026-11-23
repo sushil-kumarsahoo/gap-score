@@ -4,10 +4,11 @@ import { useNavigate } from "react-router";
 import Navbar from "../../../components/Navbar";
 
 const Home = () => {
-  const { loading, generateReport, reports, getReports } = useInterview();
+  const { generateReport, reports, getReports } = useInterview();
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
   const [resumeFileName, setResumeFileName] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
   const resumeInputRef = useRef();
   const navigate = useNavigate();
 
@@ -34,15 +35,24 @@ const Home = () => {
       alert("Please upload a resume or provide a quick self-description.");
       return;
     }
-    const data = await generateReport({
-      jobDescription,
-      selfDescription,
-      resumeFile,
-    });
-    if (data?._id) {
-      navigate(`/interview/${data._id}`);
-    } else {
+
+    setIsGenerating(true);
+    try {
+      const data = await generateReport({
+        jobDescription,
+        selfDescription,
+        resumeFile,
+      });
+      if (data?._id) {
+        navigate(`/interview/${data._id}`);
+      } else {
+        alert("Failed to generate report. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
       alert("Failed to generate report. Please try again.");
+    } finally {
+      setIsGenerating(false);
     }
   };
 
@@ -243,9 +253,9 @@ const Home = () => {
             <button
               onClick={handleGenerateReport}
               className="primary-button w-full sm:w-auto text-sm py-2.5 px-6 rounded-xl cursor-pointer"
-              disabled={loading}
+              disabled={isGenerating}
             >
-              {loading ? (
+              {isGenerating ? (
                 <>
                   <div className="btn-spinner" />
                   Generating Strategy...

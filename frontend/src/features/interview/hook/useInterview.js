@@ -54,17 +54,14 @@ export const useInterview = () => {
   );
 
   const getReports = useCallback(async () => {
-    setLoading(true);
     try {
       const response = await getAllInterviewReports();
       setReports(response?.interviewReports || []);
       return response?.interviewReports || [];
     } catch (err) {
       console.log(err);
-    } finally {
-      setLoading(false);
     }
-  }, [setLoading, setReports]);
+  }, [setReports]);
 
   const getResumePdf = useCallback(async (interviewId) => {
     setDownloadingPdf(true);
