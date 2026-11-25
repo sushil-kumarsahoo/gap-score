@@ -2,111 +2,75 @@ import { useState, useEffect } from "react";
 import { useInterview } from "../hook/useInterview";
 import { useParams, Link } from "react-router";
 import Navbar from "../../../components/Navbar";
+import {
+  Code2,
+  MessageSquare,
+  Map,
+  ChevronDown,
+  Lightbulb,
+  CheckCircle2,
+  ArrowLeft,
+  Sparkles,
+  Download,
+  AlertTriangle,
+} from "lucide-react";
 
 const NAV_ITEMS = [
   {
     id: "technical",
     label: "Technical Questions",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-      </svg>
-    ),
+    icon: Code2,
   },
   {
     id: "behavioral",
     label: "Behavioral Questions",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </svg>
-    ),
+    icon: MessageSquare,
   },
   {
     id: "roadmap",
     label: "Road Map",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <polygon points="3 11 22 2 13 21 11 13 3 11" />
-      </svg>
-    ),
+    icon: Map,
   },
 ];
 
 // ── Question Card Accordion ──
 const QuestionCard = ({ item, index }) => {
   const [open, setOpen] = useState(false);
+
   return (
-    <div className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden transition-all duration-200 shadow-xs">
+    <div
+      className={`w-full surface-card rounded-2xl overflow-hidden transition-all duration-200 ${
+        open ? "ring-1 ring-indigo-500/30 dark:ring-indigo-400/25" : ""
+      }`}
+    >
       <button
         type="button"
-        className="w-full p-4 sm:p-5 flex items-start justify-between gap-3 text-left cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+        className="w-full p-3.5 sm:p-5 flex items-start justify-between gap-2.5 sm:gap-3 text-left cursor-pointer hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition-colors"
         onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
       >
-        <div className="flex items-start gap-3">
-          <span className="shrink-0 text-xs font-bold px-2 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-900/60 font-mono">
+        <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
+          <span className="shrink-0 text-xs font-bold px-2 sm:px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/25 font-mono tabular-nums">
             Q{index + 1}
           </span>
-          <p className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+          <p className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-snug break-words">
             {item.question}
           </p>
         </div>
         <span
-          className={`shrink-0 p-1 rounded-lg text-slate-400 dark:text-slate-500 transition-transform duration-200 ${
-            open ? "transform rotate-180 text-indigo-600 dark:text-indigo-400" : ""
+          className={`shrink-0 p-1.5 rounded-lg text-slate-400 dark:text-slate-500 transition-transform duration-200 ${
+            open ? "rotate-180 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10" : ""
           }`}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
+          <ChevronDown className="w-4 h-4" />
         </span>
       </button>
 
       {open && (
-        <div className="p-4 sm:p-5 pt-0 flex flex-col gap-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30">
-          <div className="flex flex-col gap-1.5 p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <span className="inline-flex self-start text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400">
+        <div className="p-4 sm:p-5 pt-3 flex flex-col gap-3 border-t border-slate-200/80 dark:border-white/[0.07] bg-[#e6eaf0]/60 dark:bg-black/20">
+          <div className="flex flex-col gap-1.5 p-3.5 rounded-xl bg-[#f4f6fa] dark:bg-slate-900/90 border border-slate-300/70 dark:border-white/[0.06]">
+            <span className="inline-flex items-center gap-1.5 self-start text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100/90 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">
+              <Lightbulb className="w-3 h-3" />
               Interviewer Intention
             </span>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -114,11 +78,12 @@ const QuestionCard = ({ item, index }) => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-1.5 p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <span className="inline-flex self-start text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400">
+          <div className="flex flex-col gap-1.5 p-3.5 rounded-xl bg-[#f4f6fa] dark:bg-slate-900/90 border border-slate-300/70 dark:border-white/[0.06]">
+            <span className="inline-flex items-center gap-1.5 self-start text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100/90 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
+              <CheckCircle2 className="w-3 h-3" />
               Model Answer
             </span>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
               {item.answer}
             </p>
           </div>
@@ -128,27 +93,84 @@ const QuestionCard = ({ item, index }) => {
   );
 };
 
-// ── Road Map Day Component ──
+// ── Road Map Day Card ──
 const RoadMapDay = ({ day }) => (
-  <div className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col gap-3 shadow-xs">
-    <div className="flex items-center gap-3">
-      <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-heading">
+  <div className="w-full surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+      <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-heading tabular-nums shadow-xs shrink-0">
         Day {day.day}
       </span>
-      <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+      <h3 className="font-heading font-bold text-sm sm:text-lg text-slate-900 dark:text-white">
         {day.focus}
       </h3>
     </div>
     <ul className="flex flex-col gap-2 pl-1">
       {day.tasks.map((task, i) => (
-        <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
-          <span className="leading-relaxed">{task}</span>
+        <li
+          key={i}
+          className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300"
+        >
+          <CheckCircle2 className="w-4 h-4 text-indigo-500 dark:text-indigo-400 mt-0.5 shrink-0" />
+          <span className="leading-relaxed">
+            {typeof task === "string" ? task : task?.text}
+          </span>
         </li>
       ))}
     </ul>
   </div>
 );
+
+// ── SVG Circular Score Ring ──
+const ScoreRing = ({ score }) => {
+  const radius = 36;
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+  const offset = circumference - (clamped / 100) * circumference;
+
+  const strokeColor =
+    clamped >= 80
+      ? "stroke-emerald-500"
+      : clamped >= 60
+        ? "stroke-amber-500"
+        : "stroke-rose-500";
+
+  const textColor =
+    clamped >= 80
+      ? "text-emerald-600 dark:text-emerald-400"
+      : clamped >= 60
+        ? "text-amber-600 dark:text-amber-400"
+        : "text-rose-600 dark:text-rose-400";
+
+  return (
+    <div className="relative w-22 h-22 flex items-center justify-center shrink-0">
+      <svg className="w-full h-full -rotate-90" viewBox="0 0 84 84">
+        <circle
+          cx="42"
+          cy="42"
+          r={radius}
+          fill="none"
+          strokeWidth="6"
+          className="stroke-slate-200 dark:stroke-white/[0.08]"
+        />
+        <circle
+          cx="42"
+          cy="42"
+          r={radius}
+          fill="none"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          className={`${strokeColor} transition-all duration-700 ease-out`}
+        />
+      </svg>
+      <div className={`absolute flex flex-col items-center justify-center font-heading ${textColor}`}>
+        <span className="text-2xl font-black leading-none tabular-nums">{clamped}</span>
+        <span className="text-[10px] font-bold">%</span>
+      </div>
+    </div>
+  );
+};
 
 // ── Main Component ──
 const Interview = () => {
@@ -174,7 +196,7 @@ const Interview = () => {
 
   if (loading && !report) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col">
+      <div className="min-h-screen bg-[#eaedf2] dark:bg-[#070b14] text-slate-800 dark:text-slate-100 flex flex-col">
         <Navbar />
         <main className="flex-1 flex flex-col items-center justify-center gap-4 p-8">
           <div className="btn-spinner !w-10 !h-10 !border-indigo-600 !border-t-transparent dark:!border-indigo-400" />
@@ -188,7 +210,7 @@ const Interview = () => {
 
   if (!report) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col">
+      <div className="min-h-screen bg-[#eaedf2] dark:bg-[#070b14] text-slate-800 dark:text-slate-100 flex flex-col">
         <Navbar />
         <main className="flex-1 flex flex-col items-center justify-center gap-4 p-8 text-center">
           <h1 className="text-xl font-bold font-heading text-slate-800 dark:text-slate-200">
@@ -202,68 +224,49 @@ const Interview = () => {
     );
   }
 
-  // Score styling logic
   const isHigh = report.matchScore >= 80;
   const isMid = report.matchScore >= 60 && !isHigh;
 
-  const scoreRingBorder = isHigh
-    ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40"
-    : isMid
-      ? "border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40"
-      : "border-rose-500 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40";
-
   const scoreBadgeColor = isHigh
-    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800"
+    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/25"
     : isMid
-      ? "bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-400 border-amber-300 dark:border-amber-800"
-      : "bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-400 border-rose-300 dark:border-rose-800";
+      ? "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400 border-amber-200 dark:border-amber-500/25"
+      : "bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-400 border-rose-200 dark:border-rose-500/25";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="dashboard-font min-h-screen bg-[#eaedf2] dark:bg-[#070b14] text-slate-800 dark:text-slate-100 transition-colors duration-200">
       <Navbar />
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6">
-        
-        {/* Header Breadcrumb Bar */}
-        <div className="flex items-center gap-2 text-xs sm:text-sm">
-          <Link
-            to="/dashboard"
-            className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            Dashboard
-          </Link>
-          <span className="text-slate-400 dark:text-slate-600">/</span>
-          <span className="text-slate-700 dark:text-slate-300 font-medium truncate max-w-sm sm:max-w-md">
-            {report.title || "Interview Strategy"}
-          </span>
+      <div className="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 flex flex-col gap-4 sm:gap-6">
+        {/* Breadcrumb Bar */}
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-center gap-2 text-xs sm:text-sm min-w-0">
+            <Link
+              to="/dashboard"
+              className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Dashboard
+            </Link>
+            <span className="text-slate-400 dark:text-slate-600">/</span>
+            <span className="text-slate-700 dark:text-slate-300 font-medium truncate">
+              {report.title || "Interview Strategy"}
+            </span>
+          </div>
         </div>
 
-        {/* ── Top Match Score & Question Types Banner (ALWAYS AT TOP) ── */}
-        <section className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          
-          <div className="flex items-center gap-4 sm:gap-6">
-            {/* Score Ring Display */}
-            <div className={`w-20 h-20 sm:w-22 sm:h-22 rounded-full border-4 flex flex-col items-center justify-center font-heading font-black shadow-inner shrink-0 ${scoreRingBorder}`}>
-              <span className="text-2xl sm:text-3xl leading-none">{report.matchScore}</span>
-              <span className="text-xs font-bold">%</span>
-            </div>
+        {/* ── Top Match Score & Section Switcher Banner ── */}
+        <section className="w-full surface-card rounded-2xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-3.5 sm:gap-5">
+            <ScoreRing score={report.matchScore} />
 
-            {/* Score Heading & Description */}
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="flex flex-col gap-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Match Score
                 </span>
-                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${scoreBadgeColor}`}>
-                  {isHigh
-                    ? "Strong Match"
-                    : isMid
-                      ? "Good Potential"
-                      : "Focus on Skill Gaps"}
+                <span className={`text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full border ${scoreBadgeColor}`}>
+                  {isHigh ? "Strong Match" : isMid ? "Good Potential" : "Focus on Skill Gaps"}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
@@ -276,128 +279,124 @@ const Interview = () => {
             </div>
           </div>
 
-          {/* Quick Question Types Selectors (Technical, Behavioral, Road Map) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto">
+          {/* Quick Section Selectors (Compact 3-col tabs on mobile, full cards on sm+) */}
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 w-full lg:w-auto">
             <button
               type="button"
-              className={`flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 text-left cursor-pointer ${
+              className={`flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-3 p-2.5 sm:p-3 rounded-xl border transition-all duration-200 text-center sm:text-left cursor-pointer ${
                 activeNav === "technical"
-                  ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-400 dark:border-indigo-600 shadow-sm ring-1 ring-indigo-400/40"
-                  : "bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                  ? "bg-indigo-50/90 dark:bg-indigo-500/15 border-indigo-400 dark:border-indigo-500/50 shadow-xs ring-1 ring-indigo-400/30"
+                  : "bg-slate-100/70 dark:bg-white/[0.03] border-slate-300/70 dark:border-white/[0.08] hover:border-slate-400 dark:hover:border-white/[0.15]"
               }`}
               onClick={() => setActiveNav("technical")}
             >
-              <span className="p-2 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 shrink-0">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
+              <span className="p-1.5 sm:p-2 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 shrink-0">
+                <Code2 className="w-4 h-4" />
               </span>
-              <div className="flex flex-col">
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {report.technicalQuestions?.length || 0} Questions
+              <div className="flex flex-col min-w-0">
+                <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums truncate">
+                  {report.technicalQuestions?.length || 0} Qs
                 </span>
-                <span className="text-sm font-bold text-slate-900 dark:text-white">Technical</span>
+                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Technical</span>
               </div>
             </button>
 
             <button
               type="button"
-              className={`flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 text-left cursor-pointer ${
+              className={`flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-3 p-2.5 sm:p-3 rounded-xl border transition-all duration-200 text-center sm:text-left cursor-pointer ${
                 activeNav === "behavioral"
-                  ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-400 dark:border-indigo-600 shadow-sm ring-1 ring-indigo-400/40"
-                  : "bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                  ? "bg-purple-50/90 dark:bg-purple-500/15 border-purple-400 dark:border-purple-500/50 shadow-xs ring-1 ring-purple-400/30"
+                  : "bg-slate-100/70 dark:bg-white/[0.03] border-slate-300/70 dark:border-white/[0.08] hover:border-slate-400 dark:hover:border-white/[0.15]"
               }`}
               onClick={() => setActiveNav("behavioral")}
             >
-              <span className="p-2 rounded-lg bg-purple-100 dark:bg-purple-900/60 text-purple-600 dark:text-purple-400 shrink-0">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
+              <span className="p-1.5 sm:p-2 rounded-lg bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 shrink-0">
+                <MessageSquare className="w-4 h-4" />
               </span>
-              <div className="flex flex-col">
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {report.behavioralQuestions?.length || 0} Questions
+              <div className="flex flex-col min-w-0">
+                <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums truncate">
+                  {report.behavioralQuestions?.length || 0} Qs
                 </span>
-                <span className="text-sm font-bold text-slate-900 dark:text-white">Behavioral</span>
+                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Behavioral</span>
               </div>
             </button>
 
             <button
               type="button"
-              className={`flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 text-left cursor-pointer ${
+              className={`flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-3 p-2.5 sm:p-3 rounded-xl border transition-all duration-200 text-center sm:text-left cursor-pointer ${
                 activeNav === "roadmap"
-                  ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-400 dark:border-indigo-600 shadow-sm ring-1 ring-indigo-400/40"
-                  : "bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                  ? "bg-cyan-50/90 dark:bg-cyan-500/15 border-cyan-400 dark:border-cyan-500/50 shadow-xs ring-1 ring-cyan-400/30"
+                  : "bg-slate-100/70 dark:bg-white/[0.03] border-slate-300/70 dark:border-white/[0.08] hover:border-slate-400 dark:hover:border-white/[0.15]"
               }`}
               onClick={() => setActiveNav("roadmap")}
             >
-              <span className="p-2 rounded-lg bg-cyan-100 dark:bg-cyan-900/60 text-cyan-600 dark:text-cyan-400 shrink-0">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
-                </svg>
+              <span className="p-1.5 sm:p-2 rounded-lg bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 shrink-0">
+                <Map className="w-4 h-4" />
               </span>
-              <div className="flex flex-col">
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {report.preparationPlan?.length || 0}-Day Plan
+              <div className="flex flex-col min-w-0">
+                <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums truncate">
+                  {report.preparationPlan?.length || 0} Days
                 </span>
-                <span className="text-sm font-bold text-slate-900 dark:text-white">Road Map</span>
+                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Road Map</span>
               </div>
             </button>
           </div>
         </section>
 
-        {/* ── Main Content Layout (Left Nav + Center Content + Right Sidebar) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
-          {/* Left Navigation Column */}
-          <nav className="lg:col-span-3 flex flex-col gap-3">
-            <div className="flex flex-col gap-1.5 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 py-2">
+        {/* ── Main Content Layout ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          {/* Left Navigation Column (Hidden section list on mobile to avoid duplicate tabs) */}
+          <nav className="lg:col-span-3 lg:sticky lg:top-24 flex flex-col gap-3">
+            <div className="hidden lg:flex flex-col gap-1.5 p-2.5 rounded-2xl surface-card">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 py-1.5">
                 Sections
               </span>
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-left cursor-pointer ${
-                    activeNav === item.id
-                      ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-semibold border border-indigo-200 dark:border-indigo-800/60 shadow-xs"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50"
-                  }`}
-                  onClick={() => setActiveNav(item.id)}
-                >
-                  <span className="shrink-0">{item.icon}</span>
-                  {item.label}
-                </button>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-left cursor-pointer ${
+                      activeNav === item.id
+                        ? "text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 font-semibold border border-indigo-200/80 dark:border-indigo-500/25 shadow-2xs"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.04]"
+                    }`}
+                    onClick={() => setActiveNav(item.id)}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Download ATS-Optimized Resume Button */}
-            <button
-              onClick={handleDownload}
-              className="primary-button w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold shadow-md flex items-center justify-center gap-2"
-              disabled={downloadingPdf}
-            >
-              {downloadingPdf ? (
-                <>
-                  <div className="btn-spinner" />
-                  Generating PDF...
-                </>
-              ) : (
-                <>
-                  <svg
-                    height="16"
-                    width="16"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M10.6144 17.7956 11.492 15.7854C12.2731 13.9966 13.6789 12.5726 15.4325 11.7942L17.8482 10.7219C18.6162 10.381 18.6162 9.26368 17.8482 8.92277L15.5079 7.88394C13.7092 7.08552 12.2782 5.60881 11.5105 3.75894L10.6215 1.61673C10.2916.821765 9.19319.821767 8.8633 1.61673L7.97427 3.75892C7.20657 5.60881 5.77553 7.08552 3.97685 7.88394L1.63658 8.92277C.868537 9.26368.868536 10.381 1.63658 10.7219L4.0523 11.7942C5.80589 12.5726 7.21171 13.9966 7.99275 15.7854L8.8704 17.7956C9.20776 18.5682 10.277 18.5682 10.6144 17.7956ZM19.4014 22.6899 19.6482 22.1242C20.0882 21.1156 20.8807 20.3125 21.8695 19.8732L22.6299 19.5353C23.0412 19.3526 23.0412 18.7549 22.6299 18.5722L21.9121 18.2532C20.8978 17.8026 20.0911 16.9698 19.6586 15.9269L19.4052 15.3156C19.2285 14.8896 18.6395 14.8896 18.4628 15.3156L18.2094 15.9269C17.777 16.9698 16.9703 17.8026 15.956 18.2532L15.2381 18.5722C14.8269 18.7549 14.8269 19.3526 15.2381 19.5353L15.9985 19.8732C16.9874 20.3125 17.7798 21.1156 18.2198 22.1242L18.4667 22.6899C18.6473 23.104 19.2207 23.104 19.4014 22.6899Z" />
-                  </svg>
-                  Download Tailored Resume
-                </>
-              )}
-            </button>
+            {/* Download Tailored Resume Card */}
+            <div className="surface-card rounded-2xl p-4 flex flex-col gap-3">
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+                <span>ATS Resume Export</span>
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                Generate a single-page, ATS-optimized PDF tailored specifically to this job description.
+              </p>
+              <button
+                onClick={handleDownload}
+                className="primary-button w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold"
+                disabled={downloadingPdf}
+              >
+                {downloadingPdf ? (
+                  <>
+                    <div className="btn-spinner" />
+                    Generating PDF...
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-4 h-4" />
+                    Download Tailored Resume
+                  </>
+                )}
+              </button>
+            </div>
           </nav>
 
           {/* Center Content Column */}
@@ -408,7 +407,7 @@ const Interview = () => {
                   <h2 className="text-lg font-bold font-heading text-slate-900 dark:text-white">
                     Technical Questions
                   </h2>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 tabular-nums">
                     {report.technicalQuestions?.length || 0} questions
                   </span>
                 </div>
@@ -426,7 +425,7 @@ const Interview = () => {
                   <h2 className="text-lg font-bold font-heading text-slate-900 dark:text-white">
                     Behavioral Questions
                   </h2>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 tabular-nums">
                     {report.behavioralQuestions?.length || 0} questions
                   </span>
                 </div>
@@ -444,7 +443,7 @@ const Interview = () => {
                   <h2 className="text-lg font-bold font-heading text-slate-900 dark:text-white">
                     Preparation Road Map
                   </h2>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 tabular-nums">
                     {report.preparationPlan?.length || 0}-day plan
                   </span>
                 </div>
@@ -457,23 +456,26 @@ const Interview = () => {
             )}
           </main>
 
-          {/* Right Column - Identified Skill Gaps Sidebar */}
-          <aside className="lg:col-span-3 flex flex-col gap-4">
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Identified Skill Gaps
-              </span>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+          {/* Right Column - Identified Skill Gaps */}
+          <aside className="lg:col-span-3 lg:sticky lg:top-24 flex flex-col gap-4">
+            <div className="p-5 rounded-2xl surface-card flex flex-col gap-3.5">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-500" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                  Identified Skill Gaps
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Areas flagged by AI where extra preparation will maximize interview success:
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {report.skillGaps?.map((gap, i) => {
                   const severityClass =
                     gap.severity === "high"
-                      ? "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border-rose-200 dark:border-rose-900/60"
+                      ? "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400 border-rose-200 dark:border-rose-500/25"
                       : gap.severity === "medium"
-                        ? "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border-amber-200 dark:border-amber-900/60"
-                        : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60";
+                        ? "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border-amber-200 dark:border-amber-500/25"
+                        : "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/25";
 
                   return (
                     <span
