@@ -7,8 +7,21 @@ const fs = require("fs")
 const app = express()
 app.use(express.json())
 app.use(cookieParser())
+
+// Allow Google Sign-In popup postMessage communication
+app.use((req, res, next) => {
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
+    next()
+})
+
+const allowedOrigins = [
+    process.env.CLIENT_URL,
+    "http://localhost:5173",
+    "http://localhost:3000",
+].filter(Boolean)
+
 app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
 }))
 
