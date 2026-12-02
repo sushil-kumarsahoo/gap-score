@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { useAuth } from "../features/auth/hooks/useAuth";
 import { useTheme } from "../context/ThemeContext";
+import BrandLogo from "./BrandLogo";
 import {
-  Layers,
   Sun,
   Moon,
   ChevronDown,
@@ -75,34 +75,29 @@ const Navbar = () => {
   const initial = user?.username?.charAt(0).toUpperCase() || "U";
 
   const navLinkClass = (isActive) =>
-    `text-sm font-medium px-3.5 py-1.5 rounded-lg transition-all duration-200 ${
+    `text-sm font-medium px-3 py-1.5 rounded-md transition-colors duration-150 ${
       isActive
-        ? "text-indigo-600 dark:text-indigo-300 bg-indigo-50/90 dark:bg-indigo-500/15 font-semibold border border-indigo-200/80 dark:border-indigo-500/30 shadow-2xs"
-        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/5"
+        ? "text-neutral-950 dark:text-white bg-neutral-200/80 dark:bg-neutral-800/90"
+        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-900"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#eef1f6]/85 dark:bg-[#070b14]/80 border-b border-slate-300/70 dark:border-white/[0.08] transition-colors duration-200">
+    <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-[#f3f4f6]/85 dark:bg-black/80 border-b border-neutral-200 dark:border-neutral-800 transition-colors duration-200">
       <div className="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Brand Logo */}
+        {/* Brand Logo (JobReady) */}
         <Link
           to="/"
-          className="flex items-center gap-2 sm:gap-2.5 text-slate-900 dark:text-white shrink-0 group"
+          className="text-neutral-950 dark:text-white shrink-0 group"
           onClick={() => {
             setMobileMenuOpen(false);
             setUserMenuOpen(false);
           }}
         >
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
-            <Layers className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.2} />
-          </div>
-          <span className="font-heading text-base sm:text-xl font-bold tracking-tight">
-            Interview<span className="gradient-text">Forge</span>
-          </span>
+          <BrandLogo />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-100/60 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06]">
+        <nav className="hidden md:flex items-center gap-1">
           <Link to="/" className={navLinkClass(location.pathname === "/")}>
             Home
           </Link>
@@ -145,20 +140,16 @@ const Navbar = () => {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100/80 dark:bg-white/[0.05] hover:bg-slate-200/80 dark:hover:bg-white/[0.1] border border-slate-200/80 dark:border-white/[0.08] transition-all duration-200 cursor-pointer"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-md flex items-center justify-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white bg-white/80 dark:bg-neutral-950 hover:bg-neutral-200/70 dark:hover:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 transition-colors cursor-pointer"
             title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             aria-label="Toggle color theme"
           >
-            {isDark ? (
-              <Sun className="w-4 h-4 text-amber-400" />
-            ) : (
-              <Moon className="w-4 h-4 text-slate-700" />
-            )}
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
           {user ? (
@@ -166,7 +157,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => setUserMenuOpen((prev) => !prev)}
-                className="flex items-center gap-2 p-1 rounded-full sm:rounded-xl sm:px-2.5 sm:py-1.5 bg-slate-100/80 dark:bg-white/[0.05] hover:bg-slate-200/80 dark:hover:bg-white/[0.1] border border-slate-200/80 dark:border-white/[0.08] transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="flex items-center gap-2 p-1 rounded-full sm:rounded-md sm:px-2.5 sm:py-1.5 bg-white/80 dark:bg-neutral-950 hover:bg-neutral-200/70 dark:hover:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 transition-colors cursor-pointer focus:outline-none"
                 aria-label="User Profile Menu"
                 aria-expanded={userMenuOpen}
               >
@@ -174,59 +165,59 @@ const Navbar = () => {
                   <img
                     src={user.avatar}
                     alt={user.username}
-                    className="w-7 h-7 rounded-full object-cover ring-2 ring-indigo-500/60 shrink-0"
+                    className="w-6 h-6 rounded-full object-cover border border-neutral-300 dark:border-neutral-700 shrink-0"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-6 h-6 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black font-heading font-semibold text-xs flex items-center justify-center shrink-0">
                     {initial}
                   </div>
                 )}
-                <span className="hidden md:inline-block text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[110px] truncate">
+                <span className="hidden md:inline-block text-xs font-medium text-neutral-800 dark:text-neutral-200 max-w-[110px] truncate">
                   {user.username}
                 </span>
                 <ChevronDown
-                  className={`hidden md:block w-3.5 h-3.5 text-slate-400 dark:text-slate-500 transition-transform duration-200 ${
+                  className={`hidden md:block w-3.5 h-3.5 text-neutral-400 transition-transform duration-150 ${
                     userMenuOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {userMenuOpen && (
-                <div className="absolute right-0 top-full mt-2 w-[calc(100vw-1.75rem)] max-w-[270px] sm:w-72 rounded-2xl bg-[#f4f6fa] dark:bg-[#0f172a] border border-slate-300/90 dark:border-slate-700/80 shadow-2xl p-3 flex flex-col gap-2.5 z-50">
-                  <div className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50/90 dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.06]">
+                <div className="absolute right-0 top-full mt-2 w-[calc(100vw-1.75rem)] max-w-[260px] sm:w-64 rounded-xl bg-[#fafafa] dark:bg-[#0a0a0a] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-2.5 flex flex-col gap-2 z-50">
+                  <div className="flex items-center gap-3 p-2 rounded-lg bg-neutral-100 dark:bg-neutral-900/70 border border-neutral-200/80 dark:border-neutral-800">
                     {user.avatar ? (
                       <img
                         src={user.avatar}
                         alt={user.username}
-                        className="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-500 shrink-0"
+                        className="w-9 h-9 rounded-full object-cover border border-neutral-300 dark:border-neutral-700 shrink-0"
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm shadow-indigo-500/20">
+                      <div className="w-9 h-9 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black font-heading font-bold text-sm flex items-center justify-center shrink-0">
                         {initial}
                       </div>
                     )}
                     <div className="flex flex-col overflow-hidden">
-                      <span className="text-sm font-bold font-heading text-slate-900 dark:text-white truncate">
+                      <span className="text-sm font-semibold text-neutral-900 dark:text-white truncate">
                         {user.username}
                       </span>
                       {user.email && (
-                        <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        <span className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
                           {user.email}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-1">
+                  <div className="flex flex-col gap-0.5">
                     <Link
                       to="/dashboard"
                       onClick={() => setUserMenuOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                         location.pathname === "/dashboard"
-                          ? "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold"
-                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+                          ? "bg-neutral-200/80 dark:bg-neutral-800 text-neutral-950 dark:text-white"
+                          : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white"
                       }`}
                     >
                       <LayoutDashboard className="w-4 h-4" />
@@ -235,10 +226,10 @@ const Navbar = () => {
                     <Link
                       to="/reports"
                       onClick={() => setUserMenuOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                         location.pathname === "/reports"
-                          ? "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold"
-                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+                          ? "bg-neutral-200/80 dark:bg-neutral-800 text-neutral-950 dark:text-white"
+                          : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white"
                       }`}
                     >
                       <FileText className="w-4 h-4" />
@@ -247,10 +238,10 @@ const Navbar = () => {
                     <Link
                       to="/"
                       onClick={() => setUserMenuOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                         location.pathname === "/"
-                          ? "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold"
-                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+                          ? "bg-neutral-200/80 dark:bg-neutral-800 text-neutral-950 dark:text-white"
+                          : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white"
                       }`}
                     >
                       <Home className="w-4 h-4" />
@@ -258,12 +249,12 @@ const Navbar = () => {
                     </Link>
                   </div>
 
-                  <div className="h-px bg-slate-200/80 dark:bg-white/[0.08]" />
+                  <div className="h-px bg-neutral-200 dark:bg-neutral-800" />
 
                   <button
                     type="button"
                     onClick={onLogout}
-                    className="flex items-center justify-center gap-2 w-full p-2.5 text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 border border-rose-200/80 dark:border-rose-500/20 rounded-xl transition-all cursor-pointer active:scale-98"
+                    className="flex items-center justify-center gap-2 w-full p-2 text-xs sm:text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                     Sign Out
@@ -276,22 +267,21 @@ const Navbar = () => {
               <div className="hidden md:flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors"
+                  className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white px-3 py-1.5 rounded-md border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-black hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
                 >
                   Log In
                 </Link>
                 <Link
                   to="/register"
-                  className="primary-button text-xs sm:text-sm py-2 px-4 rounded-xl"
+                  className="primary-button text-xs sm:text-sm py-1.5 px-3.5 rounded-md"
                 >
-                  Get Started Free
+                  Get Started
                 </Link>
               </div>
 
-              {/* Mobile Hamburger Button (Logged Out only) */}
               <button
                 type="button"
-                className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/[0.1] transition-colors cursor-pointer"
+                className="md:hidden w-8 h-8 rounded-md flex items-center justify-center bg-white/80 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-200 transition-colors cursor-pointer"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
@@ -305,14 +295,14 @@ const Navbar = () => {
 
       {/* Mobile Drawer (Logged Out only) */}
       {!user && mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-[#f4f6fa] dark:bg-[#0f172a] border-b border-slate-300/80 dark:border-slate-700/80 shadow-2xl p-4 flex flex-col gap-3 z-50">
+        <div className="md:hidden absolute top-full left-0 w-full bg-[#fafafa] dark:bg-[#0a0a0a] border-b border-neutral-200 dark:border-neutral-800 shadow-2xl p-4 flex flex-col gap-3 z-50">
           <div className="flex flex-col gap-1">
             <Link
               to="/"
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 location.pathname === "/"
-                  ? "text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 font-semibold"
-                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/5"
+                  ? "text-neutral-950 dark:text-white bg-neutral-200/80 dark:bg-neutral-800"
+                  : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900"
               }`}
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -322,7 +312,7 @@ const Navbar = () => {
 
             <a
               href="/#features"
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/5 transition-colors"
+              className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
               onClick={(e) => scrollToSection(e, "features")}
             >
               <Sparkles className="w-4 h-4" />
@@ -330,7 +320,7 @@ const Navbar = () => {
             </a>
             <a
               href="/#how-it-works"
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/5 transition-colors"
+              className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
               onClick={(e) => scrollToSection(e, "how-it-works")}
             >
               <Compass className="w-4 h-4" />
@@ -338,22 +328,22 @@ const Navbar = () => {
             </a>
           </div>
 
-          <div className="h-px bg-slate-200 dark:bg-white/10" />
+          <div className="h-px bg-neutral-200 dark:bg-neutral-800" />
 
           <div className="flex flex-col gap-2">
             <Link
               to="/login"
-              className="flex items-center justify-center w-full p-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-200/70 dark:bg-white/[0.06] rounded-xl"
+              className="flex items-center justify-center w-full p-2 text-sm font-medium text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-800 rounded-md"
               onClick={() => setMobileMenuOpen(false)}
             >
               Log In
             </Link>
             <Link
               to="/register"
-              className="primary-button w-full justify-center p-2.5 text-sm rounded-xl"
+              className="primary-button w-full justify-center p-2 text-sm rounded-md"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Get Started Free
+              Get Started
             </Link>
           </div>
         </div>

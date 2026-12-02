@@ -23,7 +23,7 @@ const UserMenu = () => {
     <div className="relative inline-block" ref={menuRef}>
       <button
         type="button"
-        className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-heading font-bold text-xs flex items-center justify-center cursor-pointer shadow-xs hover:opacity-90 transition-opacity ring-2 ring-indigo-500/20"
+        className="w-8 h-8 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black font-heading font-semibold text-xs flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity"
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -33,15 +33,15 @@ const UserMenu = () => {
 
       {open && (
         <div
-          className="absolute right-0 mt-2 w-52 rounded-2xl bg-[#f4f6fa] dark:bg-[#0f172a] border border-slate-300/90 dark:border-slate-700/80 shadow-2xl p-2 flex flex-col gap-1.5 z-50"
+          className="absolute right-0 mt-2 w-52 rounded-xl bg-[#fafafa] dark:bg-[#0a0a0a] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-2 flex flex-col gap-1.5 z-50"
           role="menu"
         >
-          <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 px-3 py-2 truncate border-b border-slate-200/70 dark:border-white/[0.08]">
+          <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200 px-3 py-2 truncate border-b border-neutral-200 dark:border-neutral-800">
             {user?.username}
           </p>
           <button
             type="button"
-            className="flex items-center gap-2 w-full px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl transition-colors cursor-pointer"
+            className="flex items-center gap-2 w-full px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors cursor-pointer"
             onClick={handleLogout}
             role="menuitem"
           >
