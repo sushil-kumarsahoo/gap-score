@@ -56,10 +56,8 @@ const Register = () => {
   }
 
   return (
-    <main className="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-8 bg-[#f3f4f6] dark:bg-black transition-colors duration-200 overflow-x-clip">
-      <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
-        <div className="absolute inset-0 bg-craft-grid opacity-80 mask-radial-vignette" />
-      </div>
+    <main className="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-8 bg-[#f8fafc] dark:bg-[#09090b] transition-colors duration-200 overflow-x-clip">
+      <div className="absolute inset-0 pointer-events-none z-0 bg-hatch-pattern opacity-60" aria-hidden="true" />
 
       <div className="relative z-10 w-full max-w-md flex flex-col gap-3">
         <Link
@@ -72,13 +70,13 @@ const Register = () => {
 
         <div className="w-full surface-card rounded-xl p-5 sm:p-8 flex flex-col gap-5 sm:gap-6">
           <div className="text-center flex flex-col items-center gap-2">
-            <Link to="/" className="mb-1 text-neutral-950 dark:text-white group">
+            <Link to="/" className="mb-1 text-slate-950 dark:text-white group">
               <BrandLogo textClassName="text-lg" />
             </Link>
-            <h1 className="text-2xl font-bold font-heading text-neutral-950 dark:text-white">
+            <h1 className="text-2xl font-bold font-heading text-slate-950 dark:text-white">
               Create an Account
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
               Get started with your custom strategy blueprint
             </p>
           </div>
