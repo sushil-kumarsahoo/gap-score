@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
-  isDark: true,
+  isDark: false,
 });
 
 export const ThemeProvider = ({ children }) => {
@@ -11,10 +11,10 @@ export const ThemeProvider = ({ children }) => {
     try {
       const saved = localStorage.getItem("theme");
       if (saved === "light" || saved === "dark") return saved;
-      return "dark"; // Default to modern cyber-slate dark mode
+      return "light"; // Default to soft light theme for first-time visitors
     } catch (err) {
       void err;
-      return "dark";
+      return "light";
     }
   });
 

@@ -32,8 +32,8 @@ html {
 body {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-  background-color: #f3f4f6;
-  color: #171717;
+  background-color: #f8fafc;
+  color: #111827;
   min-height: 100vh;
   transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
@@ -41,64 +41,49 @@ body {
 }
 
 html.dark body {
-  background-color: #000000;
-  color: #ededed;
+  background-color: #09090b;
+  color: #f4f4f5;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 
-/* ── Vercel Monochrome Metallic Text ── */
-.gradient-text {
-  background: linear-gradient(180deg, #171717 0%, #525252 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 800;
-  font-family: var(--font-heading);
-}
-
-html.dark .gradient-text {
-  background: linear-gradient(180deg, #ffffff 0%, #a3a3a3 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
+/* ── Indigo Brand Accent Helpers ── */
+.gradient-text,
 .highlight {
-  background: linear-gradient(180deg, #171717 0%, #525252 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #4f46e5;
   font-weight: 800;
 }
 
+html.dark .gradient-text,
 html.dark .highlight {
-  background: linear-gradient(180deg, #ffffff 0%, #a3a3a3 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #818cf8;
 }
 
-/* ── Architectural 1px Blueprint Grid (Vercel Style) ── */
+/* ── Subtle Dotted Architectural Backdrop ── */
+.bg-hatch-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(79, 70, 229, 0.1) 1px, transparent 1px);
+}
+
+html.dark .bg-hatch-pattern {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.08) 1px, transparent 1px);
+}
+
+/* ── Architectural 1px Blueprint Grid ── */
 .bg-craft-grid {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
 }
 
 html.dark .bg-craft-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-}
-
-.bg-craft-dots {
-  background-size: 24px 24px;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-}
-
-html.dark .bg-craft-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 .mask-radial-vignette {
@@ -106,47 +91,40 @@ html.dark .bg-craft-dots {
   -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, black 30%, transparent 85%);
 }
 
-/* ── Vercel Surface Card (Razor 1px Border) ── */
+/* ── Clean Architectural Surface Card ── */
 .surface-card {
-  background: #fafafa;
-  border: 1px solid #e5e5e5;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 html.dark .surface-card {
-  background: #0a0a0a;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02);
+  background: #111114;
+  border: 1px solid #27272a;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
-/* ── Vercel Primary Monochrome Button ── */
+/* ── Electric Indigo Primary Button ── */
 .primary-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   color: #ffffff;
-  background-color: #171717;
+  background-color: #4f46e5;
   border-radius: 0.5rem;
-  border: 1px solid #171717;
-  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+  border: 1px solid #4f46e5;
+  box-shadow: 0 2px 10px rgba(79, 70, 229, 0.22);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   cursor: pointer;
 }
 
 .primary-button:hover:not(:disabled) {
-  background-color: #333333;
-}
-
-html.dark .primary-button {
-  color: #000000;
-  background-color: #ededed;
-  border-color: #ededed;
-}
-
-html.dark .primary-button:hover:not(:disabled) {
-  background-color: #ffffff;
+  background-color: #4338ca;
+  border-color: #4338ca;
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.34);
 }
 
 .primary-button:active:not(:disabled) {
@@ -156,6 +134,7 @@ html.dark .primary-button:hover:not(:disabled) {
 .primary-button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* ── Custom Minimal Scrollbar ── */
@@ -169,20 +148,20 @@ html.dark .primary-button:hover:not(:disabled) {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: #27272a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a3a3a3;
+  background: #94a3b8;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: #3f3f46;
 }
 
 @keyframes spin {
@@ -194,7 +173,7 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .btn-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(128, 128, 128, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   border-top-color: currentColor;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
