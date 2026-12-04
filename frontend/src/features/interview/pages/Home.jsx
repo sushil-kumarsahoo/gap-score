@@ -96,34 +96,29 @@ const Home = () => {
   };
 
   return (
-    <div className="dashboard-font relative min-h-screen bg-[#eaedf2] dark:bg-[#070b14] text-slate-800 dark:text-slate-100 transition-colors duration-200 overflow-x-clip">
-      {/* Subtle Ambient Glow */}
-      <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-gradient-to-b from-indigo-500/10 via-purple-500/5 to-transparent dark:from-indigo-600/20 dark:via-purple-600/10 rounded-full blur-3xl" />
-      </div>
-
+    <div className="dashboard-font relative min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 transition-colors duration-200 overflow-x-clip">
       <div className="relative z-20">
         <Navbar />
       </div>
 
-      <main className="relative z-10 w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-12 flex flex-col gap-5 sm:gap-10">
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col justify-center gap-4 sm:gap-5">
         {/* Page Header */}
-        <header className="text-center flex flex-col items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+        <header className="text-center flex flex-col items-center gap-1.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 text-xs font-medium">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Strategy Studio</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-heading text-slate-900 dark:text-white">
-            Create Your Custom <span className="highlight">Interview Strategy</span>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight font-heading text-neutral-950 dark:text-white">
+            Create Your Custom Blueprint
           </h1>
-          <p className="text-xs sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
-            Let our AI evaluate the job requirements against your background to build a winning preparation plan.
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto leading-relaxed">
+            Evaluate target job requirements against your background to generate a readiness score and tailored path.
           </p>
         </header>
 
         {/* Inline Error Alert */}
         {errorMsg && (
-          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs sm:text-sm font-medium">
+          <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 text-xs sm:text-sm font-medium">
             <div className="flex items-center gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
@@ -131,7 +126,7 @@ const Home = () => {
             <button
               type="button"
               onClick={() => setErrorMsg("")}
-              className="p-1 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer"
+              className="p-1 rounded-md hover:bg-rose-100 dark:hover:bg-rose-900/40 cursor-pointer"
               aria-label="Dismiss error"
             >
               <X className="w-4 h-4" />
@@ -140,38 +135,38 @@ const Home = () => {
         )}
 
         {/* ── Main Studio Card ── */}
-        <div className="w-full surface-card rounded-2xl overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-white/[0.08]">
+        <div className="w-full surface-card rounded-xl overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-neutral-200 dark:divide-neutral-800">
             {/* Left Panel - Job Description */}
-            <div className="p-4 sm:p-7 flex flex-col gap-3.5 sm:gap-4">
+            <div className="p-4 sm:p-5 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20">
+                  <span className="p-2 rounded-md bg-white dark:bg-black text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-800">
                     <Briefcase className="w-4 h-4" />
                   </span>
-                  <h2 className="text-base sm:text-lg font-bold font-heading text-slate-900 dark:text-white">
+                  <h2 className="text-base sm:text-lg font-semibold font-heading text-neutral-950 dark:text-white">
                     Target Job Description
                   </h2>
                 </div>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-200/80 dark:border-rose-500/25 shrink-0">
+                <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 shrink-0">
                   Required
                 </span>
               </div>
 
-              <div className="flex flex-col gap-2 flex-1">
+              <div className="flex flex-col gap-1.5 flex-1">
                 <textarea
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
-                  className="w-full h-44 sm:h-72 lg:h-80 p-3.5 sm:p-4 rounded-xl bg-[#eef1f6] dark:bg-slate-950/60 border border-slate-300/90 dark:border-white/[0.09] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all resize-none leading-relaxed"
-                  placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
+                  className="w-full h-40 sm:h-52 lg:h-64 p-3.5 rounded-lg bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/20 dark:focus:ring-white/20 focus:border-neutral-900 dark:focus:border-neutral-500 transition-all resize-none leading-relaxed"
+                  placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer requires proficiency in React, TypeScript, and large-scale system design...'`}
                   maxLength={5000}
                 />
-                <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
+                <div className="flex items-center justify-between text-xs text-neutral-500">
                   {jobDescription ? (
                     <button
                       type="button"
                       onClick={() => setJobDescription("")}
-                      className="inline-flex items-center gap-1 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer"
+                      className="inline-flex items-center gap-1 hover:text-neutral-800 dark:hover:text-neutral-200 cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" />
                       Clear
@@ -179,29 +174,29 @@ const Home = () => {
                   ) : (
                     <span />
                   )}
-                  <span className="tabular-nums">{jobDescription.length} / 5000 chars</span>
+                  <span className="font-mono tabular-nums">{jobDescription.length} / 5000</span>
                 </div>
               </div>
             </div>
 
             {/* Right Panel - Profile & Resume */}
-            <div className="p-4 sm:p-7 flex flex-col gap-3.5 sm:gap-4">
+            <div className="p-4 sm:p-5 flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="p-2 rounded-xl bg-purple-50 dark:bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-500/20">
+                <span className="p-2 rounded-md bg-white dark:bg-black text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-800">
                   <User className="w-4 h-4" />
                 </span>
-                <h2 className="text-base sm:text-lg font-bold font-heading text-slate-900 dark:text-white">
+                <h2 className="text-base sm:text-lg font-semibold font-heading text-neutral-950 dark:text-white">
                   Your Profile
                 </h2>
               </div>
 
               {/* Upload Resume */}
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                     Upload Resume
                   </label>
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/25">
+                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60">
                     Recommended
                   </span>
                 </div>
@@ -214,19 +209,19 @@ const Home = () => {
                   }}
                   onDragLeave={() => setIsDragging(false)}
                   onDrop={handleDrop}
-                  className={`relative flex flex-col items-center justify-center p-5 sm:p-6 rounded-xl border-2 border-dashed cursor-pointer transition-all duration-200 text-center group ${
+                  className={`relative flex flex-col items-center justify-center p-4 sm:p-5 rounded-lg border border-dashed cursor-pointer transition-all duration-150 text-center group ${
                     isDragging
-                      ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15 scale-[1.01]"
+                      ? "border-neutral-900 dark:border-white bg-neutral-200/50 dark:bg-neutral-900"
                       : resumeFileName
-                        ? "border-emerald-400/80 dark:border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-500/5"
-                        : "border-slate-300 dark:border-white/[0.12] hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50/70 dark:bg-slate-950/40 hover:bg-indigo-50/40 dark:hover:bg-indigo-500/5"
+                        ? "border-emerald-500/70 bg-emerald-50/40 dark:bg-emerald-950/20"
+                        : "border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-400 bg-white dark:bg-black"
                   }`}
                 >
                   {resumeFileName && (
                     <button
                       type="button"
                       onClick={clearResumeFile}
-                      className="absolute top-2.5 right-2.5 p-1 rounded-lg bg-white/90 dark:bg-slate-800 text-slate-500 hover:text-rose-500 border border-slate-200 dark:border-white/10 shadow-xs cursor-pointer"
+                      className="absolute top-2 right-2 p-1 rounded-md bg-white dark:bg-neutral-900 text-neutral-500 hover:text-rose-500 border border-neutral-200 dark:border-neutral-800 cursor-pointer"
                       aria-label="Remove uploaded file"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -234,22 +229,22 @@ const Home = () => {
                   )}
 
                   <span
-                    className={`p-3 rounded-full shadow-xs mb-2 group-hover:scale-105 transition-transform ${
+                    className={`p-2 rounded-full mb-1.5 transition-transform group-hover:scale-105 ${
                       resumeFileName
-                        ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
-                        : "bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400"
+                        ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400"
+                        : "bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300"
                     }`}
                   >
                     {resumeFileName ? (
-                      <FileCheck2 className="w-6 h-6" />
+                      <FileCheck2 className="w-5 h-5" />
                     ) : (
-                      <UploadCloud className="w-6 h-6" />
+                      <UploadCloud className="w-5 h-5" />
                     )}
                   </span>
-                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 max-w-full truncate px-4">
+                  <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200 max-w-full truncate px-4">
                     {resumeFileName ? resumeFileName : "Click to upload or drag & drop"}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-neutral-500 mt-0.5">
                     {resumeFileName ? "PDF attached (click to replace)" : "PDF document (Max 3MB)"}
                   </p>
                   <input
@@ -265,9 +260,9 @@ const Home = () => {
               </div>
 
               {/* OR Divider */}
-              <div className="relative flex items-center justify-center my-0.5">
-                <div className="w-full border-t border-slate-300/80 dark:border-white/[0.08]" />
-                <span className="absolute px-3 bg-[#f4f6fa] dark:bg-[#0d1322] text-[11px] uppercase tracking-wider font-bold text-slate-400">
+              <div className="relative flex items-center justify-center">
+                <div className="w-full border-t border-neutral-200 dark:border-neutral-800" />
+                <span className="absolute px-3 bg-[#fafafa] dark:bg-[#0a0a0a] text-[11px] uppercase tracking-wider font-medium text-neutral-400">
                   OR
                 </span>
               </div>
@@ -276,7 +271,7 @@ const Home = () => {
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="selfDescription"
-                  className="text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  className="text-xs font-medium text-neutral-700 dark:text-neutral-300"
                 >
                   Quick Self-Description
                 </label>
@@ -285,14 +280,14 @@ const Home = () => {
                   onChange={(e) => setSelfDescription(e.target.value)}
                   id="selfDescription"
                   name="selfDescription"
-                  className="w-full h-24 p-3.5 rounded-xl bg-[#eef1f6] dark:bg-slate-950/60 border border-slate-300/90 dark:border-white/[0.09] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-600 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all resize-none"
+                  className="w-full h-20 p-3 rounded-lg bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/20 dark:focus:ring-white/20 focus:border-neutral-900 dark:focus:border-neutral-500 transition-all resize-none"
                   placeholder="Briefly describe your experience, key skills, and years in the industry..."
                 />
               </div>
 
               {/* Info Note */}
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-indigo-50/80 dark:bg-indigo-500/10 border border-indigo-200/70 dark:border-indigo-500/20 text-xs text-indigo-900 dark:text-indigo-300">
-                <Info className="w-4 h-4 shrink-0 mt-0.5 text-indigo-600 dark:text-indigo-400" />
+              <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-neutral-100 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
+                <Info className="w-4 h-4 shrink-0 mt-0.5 text-neutral-700 dark:text-neutral-300" />
                 <p>
                   Provide a <strong>Resume</strong> or a <strong>Self Description</strong> for tailored AI evaluation.
                 </p>
@@ -301,14 +296,14 @@ const Home = () => {
           </div>
 
           {/* Card Footer */}
-          <div className="p-4 sm:px-7 sm:py-5 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.02] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-              AI-Powered Analysis &bull; Instant Blueprint
+          <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-950 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span className="text-xs text-neutral-500 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              AI-Powered Evaluation &bull; Instant Blueprint
             </span>
             <button
               onClick={handleGenerateReport}
-              className="primary-button w-full sm:w-auto text-sm py-2.5 px-6 rounded-xl"
+              className="primary-button w-full sm:w-auto text-sm py-2 px-5 rounded-md"
               disabled={isGenerating}
             >
               {isGenerating ? (
@@ -319,18 +314,18 @@ const Home = () => {
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  Generate My Interview Strategy
+                  Generate Score &amp; Path
                 </>
               )}
             </button>
           </div>
         </div>
-
-        {/* Page Footer */}
-        <footer className="text-center text-xs text-slate-500 dark:text-slate-500 pt-6 pb-2 border-t border-slate-200/80 dark:border-white/[0.08]">
-          <p>&copy; {new Date().getFullYear()} InterviewForge. All rights reserved.</p>
-        </footer>
       </main>
+
+      {/* Page Footer */}
+      <footer className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-neutral-500 py-3 border-t border-neutral-200 dark:border-neutral-800">
+        <p>&copy; {new Date().getFullYear()} GapScore. All rights reserved.</p>
+      </footer>
     </div>
   );
 };
