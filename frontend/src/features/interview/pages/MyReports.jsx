@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import Navbar from "../../../components/Navbar";
+import Footer from "../../../components/Footer";
 import { useInterview } from "../hook/useInterview";
 import {
   FileText,
@@ -146,9 +147,7 @@ const MyReports = () => {
         )}
       </main>
 
-      <footer className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-neutral-500 py-6 border-t border-neutral-200 dark:border-neutral-800">
-        <p>&copy; {new Date().getFullYear()} GapScore. All rights reserved.</p>
-      </footer>
+      <Footer compact />
     </div>
   );
 };
