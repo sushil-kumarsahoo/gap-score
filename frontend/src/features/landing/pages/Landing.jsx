@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import Navbar from "../../../components/Navbar";
 import BrandLogo from "../../../components/BrandLogo";
+import Footer from "../../../components/Footer";
 import { useAuth } from "../../auth/hooks/useAuth";
 import {
   Target,
@@ -146,7 +147,7 @@ const Landing = () => {
                 </div>
 
                 {/* Pill Tabs */}
-                <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200/70 dark:border-zinc-800 overflow-x-auto">
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200/70 dark:border-zinc-800 w-full sm:w-auto">
                   {SHOWCASE_TABS.map((tab) => {
                     const isActive = activeTab === tab.id;
                     return (
@@ -154,7 +155,7 @@ const Landing = () => {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 sm:py-1 rounded-md text-xs font-medium text-center whitespace-nowrap transition-all cursor-pointer ${
                           isActive
                             ? "bg-white dark:bg-zinc-800 text-[#4f46e5] dark:text-[#818cf8] shadow-2xs font-semibold"
                             : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
@@ -378,12 +379,7 @@ const Landing = () => {
           </section>
 
           {/* ── Footer ── */}
-          <footer className="border-t border-slate-200 dark:border-zinc-800 px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-500">
-            <div className="text-slate-800 dark:text-zinc-200">
-              <BrandLogo size="sm" textClassName="text-sm" />
-            </div>
-            <p>&copy; {new Date().getFullYear()} GapScore. All rights reserved.</p>
-          </footer>
+          <Footer />
         </div>
       </div>
     </div>
