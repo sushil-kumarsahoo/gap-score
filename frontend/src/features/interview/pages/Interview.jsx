@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useInterview } from "../hook/useInterview";
 import { useParams, Link } from "react-router";
 import Navbar from "../../../components/Navbar";
+import Footer from "../../../components/Footer";
 import {
   Code2,
   MessageSquare,
@@ -98,30 +99,30 @@ const QuestionCard = ({ item, index }) => {
       {open && (
         <div className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-[#09090b]">
           {/* Card Tab Bar + Copy */}
-          <div className="flex items-center justify-between gap-2 px-4 sm:px-5 pt-3 pb-2 border-b border-neutral-200/70 dark:border-neutral-800/80">
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center justify-between gap-2 px-3.5 sm:px-5 pt-3 pb-2 border-b border-neutral-200/70 dark:border-neutral-800/80">
+            <div className="flex items-center gap-1 sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => setTab("answer")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
                   tab === "answer"
                     ? "bg-white dark:bg-neutral-900 text-emerald-700 dark:text-emerald-400 border border-neutral-200 dark:border-neutral-700 shadow-2xs font-semibold"
                     : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200"
                 }`}
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 Model Answer
               </button>
               <button
                 type="button"
                 onClick={() => setTab("intention")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
                   tab === "intention"
                     ? "bg-white dark:bg-neutral-900 text-amber-700 dark:text-amber-400 border border-neutral-200 dark:border-neutral-700 shadow-2xs font-semibold"
                     : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200"
                 }`}
               >
-                <Lightbulb className="w-3.5 h-3.5" />
+                <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                 Why They Ask
               </button>
             </div>
@@ -292,10 +293,10 @@ const Interview = () => {
       : "bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400 border-rose-200 dark:border-rose-900/60";
 
   return (
-    <div className="dashboard-font min-h-screen bg-[#f8fafc] dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 transition-colors duration-200">
+    <div className="dashboard-font min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 transition-colors duration-200">
       <Navbar />
 
-      <div className="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 flex flex-col gap-4 sm:gap-6">
+      <div className="flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 flex flex-col gap-4 sm:gap-6">
         {/* Breadcrumb Bar */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2 text-xs sm:text-sm min-w-0">
@@ -517,6 +518,8 @@ const Interview = () => {
           </main>
         </div>
       </div>
+
+      <Footer compact />
     </div>
   );
 };
