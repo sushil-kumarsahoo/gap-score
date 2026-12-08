@@ -14,9 +14,9 @@ const BrandLogo = ({ size = "md", showText = true, textClassName = "" }) => {
         : "w-4 h-4 sm:w-4.5 sm:h-4.5";
 
   return (
-    <span className="inline-flex items-center gap-2 shrink-0">
+    <span className="inline-flex items-center gap-2.5 shrink-0">
       <span
-        className={`${boxSize} rounded-lg bg-[#4f46e5] text-white flex items-center justify-center shadow-xs transition-transform duration-150 group-hover:scale-105`}
+        className={`${boxSize} rounded-lg bg-gradient-to-br from-[#4f46e5] to-[#6366f1] text-white flex items-center justify-center shadow-sm shadow-indigo-500/25 ring-1 ring-inset ring-white/15 transition-transform duration-150 group-hover:scale-105`}
       >
         <svg
           viewBox="0 0 24 24"
@@ -24,26 +24,16 @@ const BrandLogo = ({ size = "md", showText = true, textClassName = "" }) => {
           className={iconSize}
           aria-hidden="true"
         >
+          {/* Outer Score Dial / Geometric 'G' */}
           <path
-            d="M12 3.25a8.75 8.75 0 1 0 8.75 8.75"
+            d="M18.36 7.64A8.25 8.25 0 1 0 20.25 13H13.5"
             stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            opacity="0.45"
-          />
-          <path
-            d="M12 3.25a8.75 8.75 0 0 1 8.75 8.75"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M8.75 12.25l2.25 2.25 4.75-4.75"
-            stroke="currentColor"
-            strokeWidth="2.4"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+          {/* Gap-Closing Target Node */}
+          <circle cx="18.25" cy="7.75" r="1.75" fill="currentColor" />
         </svg>
       </span>
       {showText && (
@@ -53,7 +43,7 @@ const BrandLogo = ({ size = "md", showText = true, textClassName = "" }) => {
             textClassName || "text-base sm:text-lg"
           }`}
         >
-          GapScore
+          Gap<span className="text-[#4f46e5] dark:text-[#818cf8]">Score</span>
         </span>
       )}
     </span>
