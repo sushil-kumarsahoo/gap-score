@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#4f46e5" />
-  <path d="M16 6.5A9.5 9.5 0 1 0 25.5 16" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.45" />
-  <path d="M16 6.5A9.5 9.5 0 0 1 25.5 16" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
-  <path d="M12 16.3l2.7 2.7 5.6-5.6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <defs>
+    <linearGradient id="gapscore-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#gapscore-grad)" />
+  <path d="M23.5 10.5A9.5 9.5 0 1 0 25.5 17H17.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="23.25" cy="10.75" r="2" fill="#FFFFFF" />
 </svg>
